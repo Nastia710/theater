@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вибір місць - Theater</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+
+    <div id="header-placeholder" class="sticky-top" style="z-index: 1000;"></div>
+
+    <main class="container mt-5">
+        
+        <div class="booking-header text-center">
+            <p class="text-uppercase text-muted small ls-2 mb-1">Оформлення квитків</p>
+            <h2 class="font-playfair fw-bold mb-2" style="color: var(--theater-crimson); font-size: 1.65rem;">Вибір місць</h2>
+            
+            <h4 class="mb-2 font-playfair" id="perfNameDisplay" style="color: var(--theater-charcoal); font-weight: 450; font-size: 3rem;">Завантаження...</h4>
+            
+            <p class="mb-0 font-roboto" style="color: #555; font-weight: 400;">
+                📅 <span id="perfDateDisplay">--.--.----</span> &nbsp;|&nbsp; 
+                🕐 <span id="perfTimeDisplay">--:--</span> &nbsp;|&nbsp; 
+                <span id="hallNameDisplay">Завантаження залу...</span>
+            </p>
+
+        </div>
+
+        <div class="legend-box">
+            <div class="legend-item"><div class="legend-color" style="border: 2px solid var(--theater-gold);"></div> VIP (500 ₴)</div>
+            <div class="legend-item"><div class="legend-color" style="border: 2px solid var(--theater-crimson);"></div> Стандарт (300 ₴)</div>
+            <div class="legend-item"><div class="legend-color" style="border: 2px solid #888;"></div> Економ (200 ₴)</div>
+            <div class="legend-item"><div class="legend-color seat-selected"></div> Обрано</div>
+            <div class="legend-item"><div class="legend-color seat-occupied"></div> Зайнято</div>
+        </div>
+
+        <div class="stage-container">
+            <div class="stage">СЦЕНА</div>
+        </div>
+
+        <div id="hall-layout" class="hall-container"></div>
+
+        <div class="d-flex justify-content-center gap-3 mb-5 pb-5">
+            <button class="nav-btn" onclick="javascript:history.back()">
+                ← Повернутися до сеансів 📅
+            </button>
+            <a href="index.html" class="nav-btn">
+                🎭 Афіша вистав
+            </a>
+        </div>
+
+    </main>
+
+    <div class="booking-panel" id="bookingPanel">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-2 mb-lg-0">
+                    <div class="fw-bold font-playfair fs-5 mb-2" style="color: var(--theater-crimson);">Обрані місця: <span id="seatCount">0</span></div>
+                    <div class="tickets-list" id="ticketsList"></div>
+                </div>
+                <div class="col-lg-3 text-lg-end mb-2 mb-lg-0">
+                    <div class="text-muted small text-uppercase">До сплати:</div>
+                    <div class="fs-3 fw-bold font-roboto"><span id="totalPrice">0</span> ₴</div>
+                </div>
+                <div class="col-lg-3 text-lg-end">
+                    <button class="btn btn-theater-primary w-100 fs-5" onclick="openCheckoutModal()">Оформити</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="checkoutModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="border-radius: 12px; border: none;">
+                <div class="modal-header" style="background-color: var(--theater-charcoal); color: var(--theater-gold); border-bottom: 2px solid var(--theater-gold);">
+                    <h5 class="modal-title font-playfair">Дані покупця</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4 font-roboto">
+                    <form id="checkoutForm">
+                        <div class="mb-3">
+                            <label class="form-label text-muted small">Ім'я та Прізвище</label>
+                            <input type="text" class="form-control" required placeholder="Іван Іванов">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-muted small">Електронна пошта (сюди прийдуть квитки)</label>
+                            <input type="email" class="form-control" required placeholder="email@example.com">
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label text-muted small">Телефон</label>
+                            <input type="tel" class="form-control" required placeholder="+380...">
+                        </div>
+                        <div class="alert alert-secondary text-center">
+                            До сплати: <strong class="fs-4 ms-2" style="color: var(--theater-crimson);"><span id="modalPrice">0</span> ₴</strong>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer justify-content-between">
+                    <button type="button" class="btn btn-link text-muted" data-bs-dismiss="modal">Скасувати</button>
+                    <button type="button" class="btn btn-theater-primary" onclick="processPayment()">Оплатити</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="components.js"></script>
+
+    <script>
+        
+        const prices = { vip: 500, standard: 300, economy: 200 };
+        let selectedSeats = new Map();
+        let isCheckoutSuccessful = false;
+
+        const hallsConfig = {
+            small: {
+                title: "Малий зал",
+                direction: "row",
+                sections: [
+                    { id: "left", name: "Ліва секція", rows: 6, cols: 4, type: "standard" },
+                    { id: "center", name: "Партер (Центр)", rows: 6, cols: 8, type: "vip" },
+                    { id: "right", name: "Права секція", rows: 6, cols: 4, type: "standard" }
+                ]
+            },
+            medium: {
+                title: "Середній зал",
+                direction: "column",
+                sections: [
+                    { id: "parterre", name: "Партер", rows: 10, cols: 18, type: "standard" },
+                    { id: "amphi", name: "Амфітеатр", rows: 6, cols: 20, type: "economy" }
+                ]
+            },
+            large: {
+                title: "Великий зал",
+                direction: "column",
+                sections: [
+                    { id: "parterre", name: "Партер (VIP)", rows: 8, cols: 20, type: "vip" },
+                    { id: "amphi", name: "Амфітеатр", rows: 5, cols: 22, type: "standard" },
+                    { id: "balcony", name: "Балкон", rows: 3, cols: 24, type: "economy" }
+                ]
+            }
+        };
+
+document.addEventListener("DOMContentLoaded", () => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const requestedHall = urlParams.get('hall');
+    
+    const perfName = urlParams.get('perf') || 'Невідома вистава';
+    const perfDate = urlParams.get('date') || 'Невідома дата';
+    const perfTime = urlParams.get('time') || 'Невідомий час';
+
+    document.getElementById('perfNameDisplay').innerText = perfName;
+    document.getElementById('perfDateDisplay').innerText = perfDate;
+    document.getElementById('perfTimeDisplay').innerText = perfTime;
+
+    const hallToRender = hallsConfig[requestedHall] ? requestedHall : 'large';
+    renderHall(hallToRender); 
+    setupExitInterceptors();
+});
+
+        function renderHall(hallId) {
+            const config = hallsConfig[hallId];
+            
+            document.getElementById('hallNameDisplay').innerText = `${config.title}`;
+            
+            const container = document.getElementById('hall-layout');
+            container.innerHTML = ''; 
+            container.style.flexDirection = config.direction;
+
+            config.sections.forEach(section => {
+                const sectionDiv = document.createElement('div');
+                sectionDiv.className = 'section-block';
+                
+                const title = document.createElement('div');
+                title.className = 'section-title';
+                title.innerText = section.name;
+                sectionDiv.appendChild(title);
+
+                for (let r = 1; r <= section.rows; r++) {
+                    const rowDiv = document.createElement('div');
+                    rowDiv.className = 'seat-row';
+
+                    for (let s = 1; s <= section.cols; s++) {
+                        const seat = document.createElement('div');
+                        const isOccupied = Math.random() < 0.15;
+                        
+                        seat.className = `seat seat-${section.type} ${isOccupied ? 'seat-occupied' : ''}`;
+                        seat.title = `${section.name}, Ряд ${r}, Місце ${s} (${prices[section.type]} ₴)`;
+                        
+                        if (!isOccupied) {
+                            const seatId = `${section.id}-${r}-${s}`;
+                            const seatText = `${section.name}, Ряд ${r}, Місце ${s}`;
+                            const seatPrice = prices[section.type];
+                            seat.onclick = () => toggleSeat(seat, seatId, seatText, seatPrice);
+                        }
+                        
+                        rowDiv.appendChild(seat);
+                    }
+                    sectionDiv.appendChild(rowDiv);
+                }
+                container.appendChild(sectionDiv);
+            });
+        }
+
+        function toggleSeat(element, id, text, price) {
+            if (element.classList.contains('seat-selected')) {
+                element.classList.remove('seat-selected');
+                selectedSeats.delete(id);
+            } else {
+                element.classList.add('seat-selected');
+                selectedSeats.set(id, { text, price });
+            }
+            updatePanel();
+        }
+
+        function updatePanel() {
+            const panel = document.getElementById('bookingPanel');
+            const countSpan = document.getElementById('seatCount');
+            const priceSpan = document.getElementById('totalPrice');
+            const listDiv = document.getElementById('ticketsList');
+            
+            if (selectedSeats.size > 0) {
+                panel.classList.add('active'); 
+            } else {
+                panel.classList.remove('active'); 
+            }
+
+            countSpan.innerText = selectedSeats.size;
+            
+            let total = 0;
+            let listHtml = '';
+            selectedSeats.forEach((data, id) => {
+                total += data.price;
+                listHtml += `<div class="ticket-badge">🎟️ ${data.text} <b class="ms-1" style="color: var(--theater-crimson);">${data.price} ₴</b></div>`;
+            });
+            
+            priceSpan.innerText = total;
+            listDiv.innerHTML = listHtml;
+            document.getElementById('modalPrice').innerText = total;
+        }
+
+        const modal = new bootstrap.Modal(document.getElementById('checkoutModal'));
+        
+        function openCheckoutModal() {
+            modal.show();
+        }
+
+        function processPayment() {
+            const form = document.getElementById('checkoutForm');
+            if (form.checkValidity()) {
+                isCheckoutSuccessful = true;
+                modal.hide();
+               
+                window.location.href = 'checkout.html'; 
+            } else {
+                form.reportValidity();
+            }
+        }
+
+        window.addEventListener('beforeunload', function (e) {
+            if (selectedSeats.size > 0 && !isCheckoutSuccessful) {
+                e.preventDefault();
+                e.returnValue = ''; 
+            }
+        });
+
+        function setupExitInterceptors() {
+            document.addEventListener('click', function(e) {
+                const link = e.target.closest('a');
+                
+                if (link && link.href && !link.href.includes('#') && selectedSeats.size > 0 && !isCheckoutSuccessful) {
+                    e.preventDefault(); 
+                    const confirmLeave = confirm("⚠️ Увага!\n\nВи обрали місця, але не завершили покупку. Якщо ви перейдете на іншу сторінку, ваші місця не збережуться.\n\nБажаєте покинути сторінку?");
+                    if (confirmLeave) {
+                        isCheckoutSuccessful = true; 
+                        window.location.href = link.href; 
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>

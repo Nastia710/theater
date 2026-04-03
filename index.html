@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Афіша вистав - Theater</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div id="header-placeholder" class="sticky-top" style="z-index: 1050;"></div>
+
+    <main>
+        <div class="container text-center mt-5 mb-5 pt-4">
+            <h1 class="display-4 fw-bold font-playfair mb-3">Афіша вистав</h1>
+            <p class="text-muted text-uppercase small ls-2 mb-2 font-roboto fw-400">Обери
+                виставу та поринь у світ мистецтва. Найкращі вистави сезону, талановиті
+                актори та незабутні емоції чекають на тебе.</p>
+            
+            
+            <hr class="mx-auto" style="width: 900px; height: 0.963px; border: none; background: var(--theater-gold); opacity: 1;">
+        </div>
+
+        <div class="container mb-5">
+            <div class="d-flex justify-content-center flex-wrap gap-2" id="filter-buttons">
+                <button class="btn btn-theater-primary active filter-btn ls-1 font-roboto" data-filter="all">Всі вистави</button>
+                <button class="btn btn-theater filter-btn ls-1 font-roboto" data-filter="adults">Для дорослих (18+)</button>
+                <button class="btn btn-theater filter-btn ls-1 font-roboto" data-filter="kids">Для дітей та сім'ї</button>
+            </div>
+        </div>
+
+        <div class="container mb-5 px-md-4">
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-5" id="performances-grid">
+                
+                <div class="col performance-item" data-category="kids">
+                    <div class="card h-100 performance-card">
+                        <div class="image-wrapper">
+                            <img src="images/performances/lisova_pisnya.jpg" alt="Лісова пісня">
+                            <div class="image-overlay"></div>
+                            <div class="age-badge">12+</div>
+                            </div>
+                        
+                        <a href="performance_lisova.html" class="stretched-link"></a>
+                        
+                        <div class="card-body d-flex flex-column text-center">
+                            <p class="genre-tag">драма-феєрія</p>
+                            <h4 class="card-title font-playfair">Лісова пісня</h4>
+                            <p class="card-text text-muted small mb-4 text-truncate-3 font-roboto ls-1">
+                                Класичний текст Лесі Українки це драматична історія кохання лісової Мавки
+                                і людського хлопця Лукаша.
+                            </p>
+                            
+                            <div class="mt-auto" style="z-index: 2; position: relative;">
+                                <a href="performance_lisova.html#seanses-section" class="btn btn-theater w-100 fs-6">
+                                    Обрати сеанс
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col performance-item" data-category="adults">
+                    <div class="card h-100 performance-card">
+                        <div class="image-wrapper">
+                            <img src="images/performances/rebelia.jpg" alt="Ребелія">
+                            <div class="image-overlay"></div>
+                            
+                            <div class="age-badge">18+</div>
+                        </div>
+                        
+                        <a href="performance_rebelia.html" class="stretched-link"></a>
+                        
+                        <div class="card-body d-flex flex-column text-center">
+                            <p class="genre-tag">драма</p>
+                            <h4 class="card-title font-playfair">Ребелія</h4>
+                            <p class="card-text text-muted small mb-4 text-truncate-3 font-roboto ls-1">
+                                Вистава «Ребелія [1991]» розповідає про національний спротив у період
+                                від 50-х років до розпаду СРСР.
+                            </p>
+                            
+                            <div class="mt-auto" style="z-index: 2; position: relative;">
+                                <a href="performance_rebelia.html#seanses-section" class="btn btn-theater w-100 fs-6">
+                                    Обрати сеанс
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col performance-item" data-category="kids">
+                    <div class="card h-100 performance-card">
+                        <div class="image-wrapper">
+                            <img src="images/performances/kaidasheva.jpg" alt="Кайдашева сім'я">
+                            <div class="image-overlay"></div>
+                            <div class="age-badge">0+</div>
+                        </div>
+                        
+                        <a href="performance_kaidasheva.html" class="stretched-link"></a>
+                        
+                        <div class="card-body d-flex flex-column text-center">
+                            <p class="genre-tag">трагікомедія</p>
+                            <h4 class="card-title font-playfair">Кайдашева сім'я</h4>
+                            <p class="card-text text-muted small mb-4 text-truncate-3 font-roboto ls-1">
+                                Сюжет охоплює події, що відбулися у великий сільській родині Кайдашів.
+                                Ми зустрічаємося з героями у переломний момент...
+                            </p>
+                            
+                            <div class="mt-auto" style="z-index: 2; position: relative;">
+                                <a href="performance_kaidasheva.html#seanses-section" class="btn btn-theater w-100 fs-6">
+                                    Обрати сеанс
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col performance-item" data-category="kids">
+                    <div class="card h-100 performance-card">
+                        <div class="image-wrapper">
+                            <img src="images/performances/ukrad.jpg" alt="Украдене щастя">
+                            <div class="image-overlay"></div>
+                            
+                            <div class="age-badge">12+</div>
+                        </div>
+                        
+                        <a href="performance_ukrad.html" class="stretched-link"></a>
+                        
+                        <div class="card-body d-flex flex-column text-center">
+                            <p class="genre-tag">драма</p>
+                            <h4 class="card-title font-playfair">Украдене щастя</h4>
+                            <p class="card-text text-muted small mb-4 text-truncate-3 font-roboto ls-1">
+                                У гонитві за збагачення  жорстокі брехливі брати Анни понівечили три людські
+                                долі: Миколи, Анни та Михайла. Щастя хотіли всі герої драми й усі залишилися
+                                глибоко нещасливі, а Михайло ще й поплатився життям.
+                            </p>
+                            
+                            <div class="mt-auto" style="z-index: 2; position: relative;">
+                                <a href="performance_ukrad.html#seanses-section" class="btn btn-theater w-100 fs-6">
+                                    Обрати сеанс
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col performance-item" data-category="adults">
+                    <div class="card h-100 performance-card">
+                        <div class="image-wrapper">
+                            <img src="images/performances/beztalanna.jpg" alt="Безталанна">
+                            <div class="image-overlay"></div>
+                            
+                            <div class="age-badge">18+</div>
+                        </div>
+                        
+                        <a href="performance_beztalanna.html" class="stretched-link"></a>
+                        
+                        <div class="card-body d-flex flex-column text-center">
+                            <p class="genre-tag">драма</p>
+                            <h4 class="card-title font-playfair">Безталанна</h4>
+                            <p class="card-text text-muted small mb-4 text-truncate-3 font-roboto ls-1">
+                                Зазирніть туди, де оголюються душі, і де один вибір може змінити все.
+                            </p>
+                            
+                            <div class="mt-auto" style="z-index: 2; position: relative;">
+                                <a href="performance_beztalanna.html#seanses-section" class="btn btn-theater w-100 fs-6">
+                                    Обрати сеанс
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="components.js"></script>
+    
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const items = document.querySelectorAll('.performance-item');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => {
+                        b.classList.remove('btn-theater-primary', 'active');
+                        b.classList.add('btn-theater');
+                    });
+                    
+                    btn.classList.remove('btn-theater');
+                    btn.classList.add('btn-theater-primary', 'active');
+
+                    const filterValue = btn.getAttribute('data-filter');
+
+                    items.forEach(item => {
+                        if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                            item.classList.remove('d-none');
+                        } else {
+                            item.classList.add('d-none');
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
